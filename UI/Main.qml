@@ -1,57 +1,136 @@
 import QtQuick
+import QtQuick.Controls
 import "ui"
+import "pages"
 
 Window {
-    width: 640
-    height: 480
+    width: 800
+    height: 600
     visible: true
-    color: "#ffffff"
 
-    // 배경 클릭 시 열려 있는 모든 드롭다운 닫기
-    // Close all open dropdowns when the background is clicked
-    MouseArea {
+    StackView {
+        id: stack
         anchors.fill: parent
-        onClicked: {
-            characters.open = false
-            weapons.open = false
+        initialItem: homePage
+    }
+
+    // UI Library text + Button
+    Component {
+        id: homePage
+
+        Item {
+            ScrollView {
+                id: scrollView
+                anchors.fill: parent // stackview
+                anchors.centerIn: parent
+                topPadding: 24  // 위쪽 여백 / Top margin
+                clip: true
+
+                Column {
+                    width: scrollView.availableWidth
+                    spacing: 16
+
+                    Text {
+                        width: parent.width
+                        text: "📋 QT UI Libaray"
+                        font.pixelSize: 18
+                        horizontalAlignment: Text.AlignHCenter
+                    }
+                    // ui
+                    ButtonUI {
+                        id:btnDropDown
+                        width: 230
+                        x: (parent.width - width) / 2
+                        text: "Dropdown menu"
+                        onClicked: stack.push(dropdownPage)
+                    }
+
+                    // 텍스트와 onCliick이벤트가 지정되지 않은 경우 설정된 기본 값 적용
+                    // Apply default values ​​if text and onClick event are not specified
+                    ButtonUI {
+                        id:btnEmpty
+                        width: 230
+                        x: (parent.width - width) / 2
+                    }
+                }
+            }
+
         }
     }
 
-    Row {
-        anchors.horizontalCenter: parent.horizontalCenter
-        y: 100
-        spacing: 20
+    // DropdownPage.qml - Pages
+    Component {
+        id: dropdownPage
 
-        // 첫 번째 드롭다운: 캐릭터 선택
-        // First dropdown: Character selection
-        DropdownMenu {
-            id:characters
-            width: 200
-            options: [
-                { value: "9s", label: "9S" },
-                { value: "2b", label: "2B" },
-                { value: "4b", label: "4B" }
-            ]
-            onSelected: (option) => {
-                console.log("캐릭터 선택/select character:", option.value, option.label)
-            }
-        }
-
-        // 두 번째 드롭다운: 무기 선택 (초기 선택값 1번 인덱스로 지정)
-        DropdownMenu {
-            id: weapons
-            width: 200
-            currentIndex: 1
-            options: [
-                { value: "sword", label: "Sword" },
-                { value: "lance", label: "Lance" },
-                { value: "bracer", label: "Bracer" }
-            ]
-            onSelected: (option) => {
-                console.log("무기 선택/select weapon:", option.value, option.label)
-            }
+        DropdownPage {
+            onBackRequested: stack.pop()
         }
     }
+
 }
+
+
+// 기존 코드
+// import QtQuick
+// import "ui"
+
+// Window {
+//     width: 640
+//     height: 480
+//     visible: true
+//     color: "#ffffff"
+
+//     // 배경 클릭 시 열려 있는 모든 드롭다운 닫기
+//     // Close all open dropdowns when the background is clicked
+//     MouseArea {
+//         anchors.fill: parent
+//         onClicked: {
+//             characters.open = false
+//             weapons.open = false
+//         }
+//     }
+
+//     Row {
+//         anchors.horizontalCenter: parent.horizontalCenter
+//         y: 100
+//         spacing: 20
+
+//         // 첫 번째 드롭다운: 캐릭터 선택
+//         // First dropdown: Character selection
+//         DropdownMenu {
+//             id:characters
+//             width: 200
+//             options: [
+//                 { value: "9s", label: "9S" },
+//                 { value: "2b", label: "2B" },
+//                 { value: "4b", label: "4B" }
+//             ]
+//             onSelected: (option) => {
+//                 console.log("캐릭터 선택/select character:", option.value, option.label)
+//             }
+//         }
+
+//         // 두 번째 드롭다운: 무기 선택 (초기 선택값 1번 인덱스로 지정)
+//         DropdownMenu {
+//             id: weapons
+//             width: 200
+//             currentIndex: 1
+//             options: [
+//                 { value: "sword", label: "Sword" },
+//                 { value: "lance", label: "Lance" },
+//                 { value: "bracer", label: "Bracer" }
+//             ]
+//             onSelected: (option) => {
+//                 console.log("무기 선택/select weapon:", option.value, option.label)
+//             }
+//         }
+//         ButtonUI {
+//             width: 230
+//             height: 52
+//         }
+
+//     }
+
+// }
 
 

@@ -22,6 +22,8 @@ qt_add_qml_module(appUI
     QML_FILES
         Main.qml
         ui/DropdownMenu.qml
+        ui/ButtonUI.qml
+        pages/DropdownPage.qml
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
