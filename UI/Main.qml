@@ -45,6 +45,15 @@ Window {
                         onClicked: stack.push(dropdownPage)
                     }
 
+                    ButtonUI {
+                        id:btnCheckbox
+                        width:230
+                        x: (parent.width - width) / 2
+                        text: "Checkbox"
+                        onClicked: stack.push(checkboxPage)
+
+                    }
+
                     // 텍스트와 onCliick이벤트가 지정되지 않은 경우 설정된 기본 값 적용
                     // Apply default values ​​if text and onClick event are not specified
                     ButtonUI {
@@ -63,6 +72,15 @@ Window {
         id: dropdownPage
 
         DropdownPage {
+            onBackRequested: stack.pop()
+        }
+    }
+
+    // CheckBoxPage.qml - Pages
+    Component {
+        id: checkboxPage
+
+        CheckBoxPage {
             onBackRequested: stack.pop()
         }
     }
@@ -132,5 +150,3 @@ Window {
 //     }
 
 // }
-
-
