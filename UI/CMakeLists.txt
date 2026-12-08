@@ -24,8 +24,10 @@ qt_add_qml_module(appUI
         ui/DropdownMenu.qml
         ui/ButtonUI.qml
         pages/DropdownPage.qml
-        QML_FILES ui/CheckBoxUI.qml
-        QML_FILES pages/CheckBoxPage.qml
+        ui/CheckBoxUI.qml
+        pages/CheckBoxPage.qml
+        ui/Radio.qml
+        QML_FILES pages/RadioPage.qml
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.

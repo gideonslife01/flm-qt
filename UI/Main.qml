@@ -54,6 +54,16 @@ Window {
 
                     }
 
+                                        // Radio Button
+                    ButtonUI {
+                        id:btnRadio
+                        width:230
+                        x: (parent.width - width) / 2
+                        text: "Radio Button"
+                        onClicked: stack.push(radioPage)
+
+                    }
+
                     // 텍스트와 onCliick이벤트가 지정되지 않은 경우 설정된 기본 값 적용
                     // Apply default values ​​if text and onClick event are not specified
                     ButtonUI {
@@ -81,6 +91,15 @@ Window {
         id: checkboxPage
 
         CheckBoxPage {
+            onBackRequested: stack.pop()
+        }
+    }
+
+    // RadioPage.qml - Pages
+    Component {
+        id: radioPage
+
+        RadioPage {
             onBackRequested: stack.pop()
         }
     }
