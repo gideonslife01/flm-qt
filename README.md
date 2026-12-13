@@ -17,7 +17,7 @@
 - Dropdown Menu
 - CheckBox
 - Radio Button
-
+- Dialog
 
 
 2.QT Widget

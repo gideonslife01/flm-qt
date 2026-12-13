@@ -36,7 +36,8 @@ Window {
                         font.pixelSize: 18
                         horizontalAlignment: Text.AlignHCenter
                     }
-                    // ui
+                    // -- UI --
+                    // Dropdown Menu
                     ButtonUI {
                         id:btnDropDown
                         width: 230
@@ -45,6 +46,7 @@ Window {
                         onClicked: stack.push(dropdownPage)
                     }
 
+                    // CheckBox
                     ButtonUI {
                         id:btnCheckbox
                         width:230
@@ -54,13 +56,23 @@ Window {
 
                     }
 
-                                        // Radio Button
+                    // Radio Button
                     ButtonUI {
                         id:btnRadio
                         width:230
                         x: (parent.width - width) / 2
                         text: "Radio Button"
                         onClicked: stack.push(radioPage)
+
+                    }
+
+                    // Dialog Button
+                    ButtonUI {
+                        id:btnDialog
+                        width:230
+                        x: (parent.width - width) / 2
+                        text: "Dialog Button"
+                        onClicked: stack.push(dialogPage)
 
                     }
 
@@ -100,6 +112,15 @@ Window {
         id: radioPage
 
         RadioPage {
+            onBackRequested: stack.pop()
+        }
+    }
+
+    // DialogPage.qml - Pages
+    Component {
+        id: dialogPage
+
+        DialogPage {
             onBackRequested: stack.pop()
         }
     }
@@ -169,3 +190,5 @@ Window {
 //     }
 
 // }
+
+
