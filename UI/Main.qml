@@ -76,6 +76,16 @@ Window {
 
                     }
 
+                    // Progressbar Button
+                    ButtonUI {
+                        id:btnProgressbar
+                        width:230
+                        x: (parent.width - width) / 2
+                        text: "Progressbar Button"
+                        onClicked: stack.push(progressbarPage)
+
+                    }
+
                     // 텍스트와 onCliick이벤트가 지정되지 않은 경우 설정된 기본 값 적용
                     // Apply default values ​​if text and onClick event are not specified
                     ButtonUI {
@@ -121,6 +131,15 @@ Window {
         id: dialogPage
 
         DialogPage {
+            onBackRequested: stack.pop()
+        }
+    }
+
+    // ProgressbarPage.qml - Pages
+    Component {
+        id: progressbarPage
+
+        ProgressbarPage {
             onBackRequested: stack.pop()
         }
     }

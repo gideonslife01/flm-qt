@@ -27,7 +27,11 @@ qt_add_qml_module(appUI
         ui/CheckBoxUI.qml
         pages/CheckBoxPage.qml
         ui/Radio.qml
-        QML_FILES pages/RadioPage.qml
+        pages/RadioPage.qml
+        ui/Dialog.qml
+        pages/DialogPage.qml
+        ui/ProgressBarUI.qml
+        pages/ProgressbarPage.qml
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
