@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import "ui"
+import "ui/navigation"
 import "pages"
 
 Window {
@@ -36,6 +37,7 @@ Window {
                         font.pixelSize: 18
                         horizontalAlignment: Text.AlignHCenter
                     }
+
                     // -- UI --
                     // Dropdown Menu
                     ButtonUI {
@@ -83,6 +85,16 @@ Window {
                         x: (parent.width - width) / 2
                         text: "Progressbar Button"
                         onClicked: stack.push(progressbarPage)
+
+                    }
+
+                    // DoubleHeaderNav Menu Button
+                    ButtonUI {
+                        id:btnDoutbleHeaderNavMenu
+                        width:230
+                        x: (parent.width - width) / 2
+                        text: "DoubleHeaderNav Menu"
+                        onClicked: stack.push(doubleheadernavPage)
 
                     }
 
@@ -140,6 +152,15 @@ Window {
         id: progressbarPage
 
         ProgressbarPage {
+            onBackRequested: stack.pop()
+        }
+    }
+
+    // DoubleHeaderNavPage.qml - Pages
+    Component {
+        id: doubleheadernavPage
+
+        DoubleHeaderNavPage {
             onBackRequested: stack.pop()
         }
     }

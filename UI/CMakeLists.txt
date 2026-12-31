@@ -32,6 +32,8 @@ qt_add_qml_module(appUI
         pages/DialogPage.qml
         ui/ProgressBarUI.qml
         pages/ProgressbarPage.qml
+        ui/navigation/DoubleHeaderNav.qml
+        pages/DoubleHeaderNavPage.qml
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
