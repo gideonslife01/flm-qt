@@ -39,6 +39,13 @@ Window {
                     }
 
                     // -- UI --
+
+                    Text {
+                        width: parent.width
+                        text: "Common UI Components"
+                        font.pixelSize: 12
+                        horizontalAlignment: Text.AlignHCenter
+                    }
                     // Dropdown Menu
                     ButtonUI {
                         id:btnDropDown
@@ -86,6 +93,23 @@ Window {
                         text: "Progressbar Button"
                         onClicked: stack.push(progressbarPage)
 
+                    }
+
+                    // Progressbar Button
+                    ButtonUI {
+                        id:btnImageSlider
+                        width:230
+                        x: (parent.width - width) / 2
+                        text: "Image Slider Button"
+                        onClicked: stack.push(imagesliderPage)
+
+                    }
+
+                    Text {
+                        width: parent.width
+                        text: "-- Navigation --"
+                        font.pixelSize: 12
+                        horizontalAlignment: Text.AlignHCenter
                     }
 
                     // DoubleHeaderNav Menu Button
@@ -152,6 +176,15 @@ Window {
         id: progressbarPage
 
         ProgressbarPage {
+            onBackRequested: stack.pop()
+        }
+    }
+
+    // ImageSliderPage.qml - Pages
+    Component {
+        id: imagesliderPage
+
+        ImageSliderPage {
             onBackRequested: stack.pop()
         }
     }
@@ -230,5 +263,3 @@ Window {
 //     }
 
 // }
-
-
